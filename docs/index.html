@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>群英会 · 交互演示 Demo</title>
+<style>
+:root{
+  --bg:#f4f1ea;
+  --bg-2:#ece7dc;
+  --panel:#ffffff;
+  --panel-2:#f7f3eb;
+  --line:rgba(60,48,30,.12);
+  --text:#26221b;
+  --text-2:#5a5245;
+  --text-3:#8c8272;
+  --gold:#9a6d24;
+  --gold-deep:#7f591c;
+  --gold-soft:rgba(154,109,36,.12);
+  --gold-line:rgba(154,109,36,.45);
+  --teal:#2f7d6e;
+  --danger:#c0473f;
+  --on-gold:#fff8e8;
+  --shadow:0 18px 50px rgba(60,48,30,.14);
+  --shadow-sm:0 6px 18px rgba(60,48,30,.10);
+  --radius:18px;
+  --phone-w:390px;
+  --phone-h:720px;
+}
+:root[data-theme="dark"]{
+  --bg:#0e1116;
+  --bg-2:#141920;
+  --panel:#191f27;
+  --panel-2:#202731;
+  --line:rgba(255,255,255,.09);
+  --text:#ecebe7;
+  --text-2:#a7b0ba;
+  --text-3:#8b96a2;
+  --gold:#d4a759;
+  --gold-deep:#b8873c;
+  --gold-soft:rgba(212,167,89,.14);
+  --gold-line:rgba(212,167,89,.45);
+  --teal:#61a89a;
+  --danger:#e06c62;
+  --on-gold:#1a1409;
+  --shadow:0 18px 50px rgba(0,0,0,.38);
+  --shadow-sm:0 6px 18px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 480px at 12% -8%,var(--gold-soft),transparent 62%),
+    radial-gradient(700px 420px at 92% 8%,rgba(47,125,110,.10),transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* nav */
+.site-nav{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(16px);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--gold),var(--gold-deep));
+  color:var(--on-gold);font-weight:800;font-size:20px;
+  box-shadow:0 6px 18px var(--gold-soft);flex:0 0 auto;
+}
+.brand-name{font-weight:800;letter-spacing:.08em;font-size:18px;white-space:nowrap}
+.brand-tag{font-size:11px;color:var(--text-3);letter-spacing:.12em;margin-left:8px}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-btn{
+  padding:8px 14px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel);font-size:13px;color:var(--text-2);transition:.18s;
+}
+.nav-btn:hover{color:var(--gold);border-color:var(--gold-line)}
+.nav-primary{background:var(--gold);color:var(--on-gold);border-color:transparent;font-weight:700}
+.nav-primary:hover{background:var(--gold-deep);color:var(--on-gold)}
+
+/* hero */
+.hero{padding:76px 0 54px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:62px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 12px;border:1px solid var(--gold-line);border-radius:999px;
+  color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.08em;
+  background:var(--gold-soft);
+}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block}
+.hero h1{
+  margin:22px 0 18px;font-size:clamp(38px,5vw,62px);line-height:1.16;
+  letter-spacing:-.02em;font-weight:850;
+}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-lead{font-size:17px;color:var(--text-2);max-width:610px;margin:0 0 28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:48px;padding:0 22px;border-radius:13px;font-weight:700;font-size:15px;
+  transition:transform .16s,box-shadow .16s,background .16s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:var(--on-gold);box-shadow:0 10px 24px var(--gold-soft)}
+.btn-ghost{border:1px solid var(--line);background:var(--panel);color:var(--text-2)}
+.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--text-3);font-size:13px}
+.hero-meta span{display:flex;align-items:center;gap:7px}
+.hero-meta b{color:var(--text-2);font-weight:700}
+
+/* decorative orbit */
+.orbit-stage{position:relative;height:430px;display:grid;place-items:center}
+.orbit{
+  position:absolute;border:1px solid var(--line);border-radius:50%;
+  width:360px;height:360px;left:50%;top:50%;transform:translate(-50%,-50%);
+}
+.orbit.two{width:250px;height:250px;border-style:dashed;opacity:.7}
+.orbit.three{width:140px;height:140px}
+.orbit-core{
+  width:96px;height:96px;border-radius:28px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--gold),var(--gold-deep));color:var(--on-gold);
+  font-size:28px;font-weight:850;box-shadow:0 16px 40px var(--gold-soft);z-index:2;
+}
+.orb{
+  position:absolute;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;
+  background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  font-weight:800;font-size:17px;z-index:3;
+}
+.orb small{position:absolute;bottom:-20px;font-size:10px;color:var(--text-3);font-weight:500;white-space:nowrap}
+.orb-1{left:calc(50% - 180px);top:calc(50% - 30px)}
+.orb-2{right:calc(50% - 180px);top:calc(50% - 150px)}
+.orb-3{right:calc(50% - 120px);bottom:calc(50% - 190px)}
+.orb-4{left:calc(50% - 110px);bottom:calc(50% - 170px)}
+.orb-5{left:calc(50% - 20px);top:calc(50% - 215px)}
+
+/* features */
+.features{padding:18px 0 74px}
+.section-kicker{font-size:12px;letter-spacing:.16em;color:var(--gold);font-weight:800;margin-bottom:10px}
+.section-title{font-size:30px;margin:0 0 12px;letter-spacing:-.01em}
+.section-desc{color:var(--text-2);margin:0;max-width:680px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.feature{
+  padding:24px;border-radius:var(--radius);background:var(--panel);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.feature-ico{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  background:var(--gold-soft);color:var(--gold);margin-bottom:16px;
+}
+.feature h3{margin:0 0 8px;font-size:17px}
+.feature p{margin:0;color:var(--text-2);font-size:14px}
+
+/* demo */
+.demo{padding:64px 0 78px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--panel) 45%,transparent)}
+.demo-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:30px;flex-wrap:wrap}
+.demo-head .section-title{margin-bottom:8px}
+.demo-note{
+  font-size:12px;color:var(--text-3);border:1px dashed var(--line);
+  padding:8px 12px;border-radius:10px;max-width:380px;
+}
+.demo-layout{display:grid;grid-template-columns:minmax(240px,300px) minmax(360px,1fr);gap:38px;align-items:start}
+.controls{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow-sm);position:sticky;top:88px;
+}
+.controls h4{margin:0 0 12px;font-size:13px;letter-spacing:.08em;color:var(--text-3)}
+.scene-list{display:grid;gap:9px;margin-bottom:24px}
+.scene-btn{
+  width:100%;text-align:left;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);background:var(--panel-2);transition:.16s;
+}
+.scene-btn:hover{border-color:var(--gold-line)}
+.scene-btn.active{border-color:var(--gold);background:var(--gold-soft)}
+.scene-btn strong{display:block;font-size:14px;margin-bottom:2px}
+.scene-btn small{display:block;color:var(--text-3);font-size:11px;line-height:1.45}
+.guest-cloud{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.guest{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 9px 5px 5px;
+  border-radius:999px;background:var(--panel-2);border:1px solid var(--line);font-size:12px;
+}
+.guest i{
+  width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  background:var(--c);color:#fff;font-style:normal;font-size:11px;font-weight:800;
+}
+.control-actions{display:flex;gap:8px;margin-top:20px}
+.control-actions .btn{height:40px;flex:1;font-size:13px;padding:0 10px}
+.tip{
+  margin-top:20px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--text-3);line-height:1.7;
+}
+.tip b{color:var(--text-2)}
+
+/* phone */
+.phone-stage{display:flex;justify-content:center;padding:8px 0 20px}
+.phone{
+  width:var(--phone-w);height:var(--phone-h);max-width:100%;
+  border-radius:42px;padding:10px;background:linear-gradient(160deg,#2b2f36,#0c0f13);
+  box-shadow:0 30px 70px rgba(0,0,0,.30),0 0 0 1px rgba(255,255,255,.06) inset;
+  position:relative;
+}
+.phone::before{
+  content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);
+  width:104px;height:24px;border-radius:999px;background:#0b0e12;z-index:20;
+}
+.app{
+  width:100%;height:100%;border-radius:33px;overflow:hidden;
+  display:flex;flex-direction:column;background:var(--bg);position:relative;
+}
+.app-header{
+  flex:0 0 auto;padding:44px 18px 12px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);background:var(--panel);
+}
+.app-brand{display:flex;align-items:center;gap:10px}
+.app-logo{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--gold),var(--gold-deep));color:var(--on-gold);
+  font-weight:800;box-shadow:0 4px 12px var(--gold-soft);
+}
+.app-brand h3{margin:0;font-size:16px;letter-spacing:.08em;line-height:1.2}
+.app-brand p{margin:0;font-size:10px;color:var(--text-3);letter-spacing:.08em}
+.app-live{
+  display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-3);
+  padding:5px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2);
+}
+.app-live i{width:7px;height:7px;border-radius:50%;background:var(--text-3)}
+.app-live.on i{background:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 18%,transparent)}
+.app-tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border-bottom:1px solid var(--line)}
+.app-tab{padding:10px 0 12px;font-size:13px;color:var(--text-3);font-weight:600;position:relative}
+.app-tab.active{color:var(--gold)}
+.app-tab.active::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:24px;height:2px;background:var(--gold);border-radius:2px}
+.app-main{flex:1;min-height:0;position:relative}
+.app-view{display:none;height:100%;overflow-y:auto;padding:14px;overscroll-behavior:contain}
+.app-view.active{display:block}
+.app-view.chat-view{display:none;padding:0;overflow:hidden}
+.app-view.chat-view.active{display:flex;flex-direction:column}
+
+/* library in phone */
+.search-mini{position:relative;margin-bottom:10px}
+.search-mini input{
+  width:100%;height:38px;border-radius:11px;border:1px solid var(--line);
+  background:var(--panel);padding:0 12px 0 34px;outline:none;font-size:13px;
+}
+.search-mini input:focus{border-color:var(--gold-line)}
+.search-mini svg{position:absolute;left:10px;top:9px;width:17px;height:17px;color:var(--text-3)}
+.cat-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.cat-row::-webkit-scrollbar{display:none}
+.cat{
+  flex:0 0 auto;padding:4px 10px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text-3);font-size:11px;
+}
+.cat.active{color:var(--on-gold);background:var(--gold);border-color:transparent;font-weight:700}
+.char-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding-bottom:14px}
+.char-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 10px;
+  transition:.16s;position:relative;overflow:hidden;
+}
+.char-card::after{content:"";position:absolute;right:-20px;top:-20px;width:60px;height:60px;border-radius:50%;background:var(--c);opacity:.08}
+.char-card.selected{border-color:var(--gold);background:var(--gold-soft)}
+.avatar{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:var(--c);color:#fff;font-weight:800;font-size:16px;margin-bottom:8px;
+}
+.char-name{font-weight:800;font-size:14px;line-height:1.2}
+.char-title{font-size:10px;color:var(--text-3);margin:2px 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.char-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:9px;min-height:17px}
+.char-tags span{font-size:9px;padding:2px 5px;border-radius:5px;background:var(--panel-2);color:var(--text-3)}
+.add-btn{
+  width:100%;height:26px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel-2);color:var(--text-2);font-size:11px;font-weight:700;
+}
+.char-card.selected .add-btn{background:var(--gold);color:var(--on-gold);border-color:transparent}
+
+/* chat in phone */
+.chat-head{
+  flex:0 0 auto;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel);
+}
+.chat-title{font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:space-between}
+.chat-title small{font-size:10px;color:var(--text-3);font-weight:500}
+.chat-status{font-size:10px;color:var(--text-3);margin-top:2px;display:flex;align-items:center;gap:5px}
+.chat-status i{width:6px;height:6px;border-radius:50%;background:var(--text-3)}
+.chat-status.on i{background:var(--teal)}
+.msg-list{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px;overscroll-behavior:contain}
+.msg{display:flex;gap:8px;align-items:flex-start;animation:pop .28s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg .m-avatar{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--c,var(--gold));color:#fff;font-size:12px;font-weight:800;
+}
+.msg .m-body{max-width:calc(100% - 42px)}
+.msg .m-name{font-size:10px;color:var(--text-3);margin-bottom:3px}
+.msg .m-bubble{
+  padding:9px 11px;border-radius:4px 12px 12px 12px;background:var(--panel);
+  border:1px solid var(--line);font-size:12px;line-height:1.65;color:var(--text-2);
+}
+.msg.me{flex-direction:row-reverse}
+.msg.me .m-body{display:flex;flex-direction:column;align-items:flex-end}
+.msg.me .m-bubble{background:var(--gold);color:var(--on-gold);border-color:transparent;border-radius:12px 4px 12px 12px}
+.msg.system{justify-content:center}
+.msg.system .m-bubble{background:var(--panel-2);border-style:dashed;color:var(--text-3);font-size:10px;border-radius:999px;padding:5px 12px}
+.composer{
+  flex:0 0 auto;display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--panel);
+}
+.composer input{
+  flex:1;min-width:0;height:38px;border-radius:11px;border:1px solid var(--line);
+  background:var(--panel-2);padding:0 11px;outline:none;font-size:12px;
+}
+.composer input:focus{border-color:var(--gold-line)}
+.composer button{
+  padding:0 14px;border-radius:11px;background:var(--gold);color:var(--on-gold);
+  font-size:12px;font-weight:800;
+}
+
+/* settings in phone */
+.set-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:11px}
+.set-card h4{margin:0 0 10px;font-size:13px}
+.theme-mini{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.theme-mini button{
+  padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);
+  font-size:12px;color:var(--text-2);
+}
+.theme-mini button.active{border-color:var(--gold);background:var(--gold-soft);color:var(--gold);font-weight:800}
+.field{display:block;margin-bottom:9px}
+.field span{display:block;font-size:10px;color:var(--text-3);margin-bottom:4px}
+.field input,.field textarea{
+  width:100%;border:1px solid var(--line);background:var(--panel-2);border-radius:10px;
+  padding:8px 10px;outline:none;font-size:12px;resize:vertical;
+}
+.field input:focus,.field textarea:focus{border-color:var(--gold-line)}
+.field textarea{min-height:58px;line-height:1.5}
+.mini-submit{width:100%;height:34px;border-radius:10px;background:var(--gold);color:var(--on-gold);font-size:12px;font-weight:800}
+.set-hint{font-size:10px;color:var(--text-3);line-height:1.6;margin:8px 0 0}
+
+/* cta + footer */
+.cta{padding:58px 0;text-align:center;border-top:1px solid var(--line)}
+.cta h2{font-size:32px;margin:0 0 12px}
+.cta p{color:var(--text-2);margin:0 auto 24px;max-width:560px}
+.footer{padding:26px 0;border-top:1px solid var(--line);color:var(--text-3);font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer a{border-bottom:1px solid var(--line)}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--text);color:var(--bg);padding:10px 16px;border-radius:11px;
+  font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:100;
+  box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .orbit-stage{height:360px}
+  .feature-grid{grid-template-columns:1fr}
+  .demo-layout{grid-template-columns:1fr}
+  .controls{position:static}
+}
+@media(max-width:640px){
+  .wrap{padding:0 18px}
+  .brand-tag{display:none}
+  .nav-btn:not(.nav-primary){display:none}
+  .hero{padding:48px 0 36px}
+  .hero h1{font-size:38px}
+  .orbit-stage{height:300px}
+  .orbit{width:280px;height:280px}
+  .orbit.two{width:190px;height:190px}
+  .orbit.three{width:110px;height:110px}
+  .orb-1{left:calc(50% - 140px)}
+  .orb-2{right:calc(50% - 140px)}
+  .orb-3{right:calc(50% - 90px);bottom:calc(50% - 140px)}
+  .orb-4{left:calc(50% - 80px);bottom:calc(50% - 125px)}
+  .orb-5{top:calc(50% - 165px)}
+  .phone{width:100%;height:680px}
+  .demo-head{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap nav-inner">
+    <div class="brand">
+      <div class="brand-mark">群</div>
+      <div>
+        <span class="brand-name">群英会</span><span class="brand-tag">INTERACTIVE DEMO</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" id="navTheme">切换风格</button>
+      <a class="nav-btn nav-primary" href="#demo">进入演示</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><i></i>人物角色群聊 · 自主接龙辩论</div>
+      <h1>把不同时代的头脑<br><em>拉进同一个群</em></h1>
+      <p class="hero-lead">搜索人物、自由建群、自定义角色。发一句话，人物之间会基于各自公开观点持续回应、追问和辩论，直到你说“停止”。</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="heroStart">开始演示</button>
+        <a class="btn btn-ghost" href="https://github.com/weathergit/qunyinghui" target="_blank" rel="noopener">查看源码</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>10 位</b>内置人物角色</span>
+        <span><b>自定义</b>角色人设</span>
+        <span><b>浅色 / 深色</b>主题</span>
+      </div>
+    </div>
+    <div class="orbit-stage" aria-hidden="true">
+      <div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div>
+      <div class="orbit-core">群</div>
+      <div class="orb orb-1" style="--c:#c9974c">巴<small>价值投资</small></div>
+      <div class="orb orb-2" style="--c:#4a90d9">腾<small>产品主义</small></div>
+      <div class="orb orb-3" style="--c:#b8763e">孔<small>仁义中庸</small></div>
+      <div class="orb orb-4" style="--c:#8b6dd6">孙<small>Web3</small></div>
+      <div class="orb orb-5" style="--c:#7a8b99">芒<small>逆向思考</small></div>
+    </div>
+  </div>
+</header>
+
+<section class="features">
+  <div class="wrap">
+    <div class="section-kicker">WHAT IT DOES</div>
+    <h2 class="section-title">不是问答机器人，是一群角色在开会</h2>
+    <p class="section-desc">每个角色由公开资料蒸馏成人设提示词。你只需要抛出一个话题，他们就会互相接话、反驳、追问，把讨论自己推进下去。</p>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="feature-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11c2.8.3 5 2.6 5 5.5V20"/></svg></div>
+        <h3>人物角色库</h3>
+        <p>巴菲特、马化腾、孔子、孙宇晨等角色，按投资、科技、思想分类，支持搜索与关键词筛选。</p>
+      </div>
+      <div class="feature">
+        <div class="feature-ico"><svg viewBox="0 0 24 24"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z"/><path d="M7 9h10M7 13h7"/></svg></div>
+        <h3>持续接龙辩论</h3>
+        <p>发一句就自动开始。人物轮流针对上一条发言回应，可赞同、反驳、插话，直到你输入“停止”。</p>
+      </div>
+      <div class="feature">
+        <div class="feature-ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9z"/></svg></div>
+        <h3>自定义角色</h3>
+        <p>填名字、身份、标签和一段人设提示词，就能造出自己的角色，并立刻拉进群聊参与辩论。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div class="demo-head">
+      <div>
+        <div class="section-kicker">LIVE DEMO</div>
+        <h2 class="section-title">直接在页面里试一试</h2>
+        <p class="section-desc">点击场景开始接龙；也可以在手机里搜索人物、切换主题、新建角色。</p>
+      </div>
+      <div class="demo-note">演示内容为预置脚本，不调用真实模型、不消耗 API 额度。</div>
+    </div>
+
+    <div class="demo-layout">
+      <aside class="controls">
+        <h4>选择演示场景</h4>
+        <div class="scene-list" id="sceneList"></div>
+
+        <h4>本场嘉宾</h4>
+        <div class="guest-cloud" id="guestCloud"></div>
+        <div class="tip">在手机“人物”页点击人物卡片右下角按钮，可临时增减嘉宾。<b>输入“停止”</b>可结束接龙。</div>
+
+        <div class="control-actions">
+          <button class="btn btn-ghost" id="restartBtn">重新演示</button>
+          <button class="btn btn-primary" id="stopBtn">停止</button>
+        </div>
+      </aside>
+
+      <div class="phone-stage">
+        <div class="phone">
+          <div class="app">
+            <header class="app-header">
+              <div class="app-brand">
+                <div class="app-logo">群</div>
+                <div><h3>群英会</h3><p>与先贤智者同群论道</p></div>
+              </div>
+              <div class="app-live on" id="appLive"><i></i><span id="appLiveText">接龙中</span></div>
+            </header>
+
+            <nav class="app-tabs">
+              <button class="app-tab active" data-tab="library">人物</button>
+              <button class="app-tab" data-tab="chat">群聊</button>
+              <button class="app-tab" data-tab="settings">设置</button>
+            </nav>
+
+            <main class="app-main">
+              <section class="app-view active" id="viewLibrary">
+                <div class="search-mini">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+                  <input id="miniSearch" type="search" placeholder="搜索人物、领域或关键词…">
+                </div>
+                <div class="cat-row" id="catRow"></div>
+                <div class="char-grid" id="charGrid"></div>
+              </section>
+
+              <section class="app-view chat-view" id="viewChat">
+                <div class="chat-head">
+                  <div class="chat-title"><span id="chatSceneTitle">AI 会制造泡沫吗？</span><small id="chatCount">0 条发言</small></div>
+                  <div class="chat-status on" id="chatStatus"><i></i><span id="chatStatusText">人物正在接龙…</span></div>
+                </div>
+                <div class="msg-list" id="msgList"></div>
+                <div class="composer">
+                  <input id="msgInput" placeholder="说一句，或输入「停止」…" autocomplete="off">
+                  <button id="sendBtn">发送</button>
+                </div>
+              </section>
+
+              <section class="app-view" id="viewSettings">
+                <div class="set-card">
+                  <h4>外观主题</h4>
+                  <div class="theme-mini">
+                    <button data-app-theme="light" class="active">浅色 · 明亮清晰</button>
+                    <button data-app-theme="dark">深色 · 夜间护眼</button>
+                  </div>
+                  <p class="set-hint">默认浅色，解决深色看不清的问题。页面和手机会一起切换。</p>
+                </div>
+                <div class="set-card">
+                  <h4>新建自定义角色</h4>
+                  <form id="customForm">
+                    <label class="field"><span>角色名字</span><input id="customName" required maxlength="12" placeholder="例如：退休产品经理"></label>
+                    <label class="field"><span>身份 / 标签</span><input id="customTitle" maxlength="24" placeholder="例如：经历过三轮互联网周期"></label>
+                    <label class="field"><span>人设提示词</span><textarea id="customPersona" placeholder="用一两句话描述他的观点与说话风格"></textarea></label>
+                    <button class="mini-submit" type="submit">创建并加入本群</button>
+                  </form>
+                  <p class="set-hint">创建后可在“人物”页找到它；当前演示中它会用通用口吻接话。</p>
+                </div>
+                <div class="set-card">
+                  <h4>模型服务（演示占位）</h4>
+                  <p class="set-hint">真实 App 在这里填写 DeepSeek API Key；本 Demo 仅展示界面，不保存任何密钥。</p>
+                </div>
+              </section>
+            </main>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>把这场群聊装进口袋</h2>
+    <p>群英会 v1.4 已打包为 Android APK。源码、人物提示词和构建工程都在 GitHub 仓库中。</p>
+    <div class="hero-actions" style="justify-content:center">
+      <a class="btn btn-primary" href="https://github.com/weathergit/qunyinghui/releases/tag/v1.4" target="_blank" rel="noopener">下载 APK</a>
+      <a class="btn btn-ghost" href="https://github.com/weathergit/qunyinghui" target="_blank" rel="noopener">源码仓库</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>群英会 Demo · 人物均为基于公开资料蒸馏的角色化 AI，不代表本人观点。</span>
+    <span><a href="https://github.com/weathergit/qunyinghui" target="_blank" rel="noopener">github.com/weathergit/qunyinghui</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var CHARACTERS = [
+    { id:'buffett', name:'巴菲特', glyph:'巴', title:'伯克希尔·哈撒韦董事长', tags:['价值投资','长期主义'], color:'#c9974c', category:'invest' },
+    { id:'pony', name:'马化腾', glyph:'腾', title:'腾讯创始人', tags:['产品主义','用户价值'], color:'#4a90d9', category:'invest' },
+    { id:'confucius', name:'孔子', glyph:'孔', title:'春秋思想家、教育家', tags:['仁','礼','中庸'], color:'#b8763e', category:'thought' },
+    { id:'sun', name:'孙宇晨', glyph:'孙', title:'TRON 创始人', tags:['Web3','区块链'], color:'#8b6dd6', category:'tech' },
+    { id:'munger', name:'芒格', glyph:'芒', title:'伯克希尔副董事长', tags:['逆向思考','多元思维'], color:'#7a8b99', category:'invest' },
+    { id:'musk', name:'马斯克', glyph:'马', title:'Tesla / SpaceX 创始人', tags:['第一性原理','工程乐观'], color:'#d05656', category:'tech' },
+    { id:'jobs', name:'乔布斯', glyph:'乔', title:'Apple 联合创始人', tags:['极简','产品完美'], color:'#a0a6ad', category:'tech' },
+    { id:'zhuangzi', name:'庄子', glyph:'庄', title:'战国哲学家', tags:['逍遥','齐物'], color:'#4f9c8f', category:'thought' },
+    { id:'ren', name:'任正非', glyph:'任', title:'华为创始人', tags:['危机意识','灰度管理'], color:'#c25b4a', category:'invest' },
+    { id:'yiming', name:'张一鸣', glyph:'鸣', title:'字节跳动创始人', tags:['算法','延迟满足'], color:'#3f7fb5', category:'invest' }
+  ];
+
+  var CATEGORIES = [
+    { id:'all', name:'全部' },
+    { id:'invest', name:'投资商业' },
+    { id:'tech', name:'科技创业' },
+    { id:'thought', name:'思想哲学' },
+    { id:'custom', name:'我的角色' }
+  ];
+
+  var SCENES = {
+    ai: {
+      title:'AI 会制造泡沫吗？',
+      open:'各位怎么看现在的 AI 投资热潮？',
+      members:['buffett','pony','munger','sun'],
+      lines:{
+        buffett:[
+          '我不预测泡沫什么时候破。我只问一句：十年后它还能产生自由现金流吗？如果答案要靠信仰支撑，那就先别下注。',
+          '{prev}讲得很热闹，但热闹不是护城河。真正的好生意，是涨价客户还不走。AI 也不例外。',
+          '这东西不在我的能力圈里。我能看懂糖果店和铁路，看不懂GPU cluster的折旧曲线。承认不知道，比装懂安全得多。'
+        ],
+        pony:[
+          '技术热不热，最后要看用户是不是真的每天用。我们更习惯先做小场景，看留存数据，再决定要不要放大。',
+          '{prev}说的是估值，我想补一句产品视角：同样的大模型，放进具体场景，体验差别可能比参数差别大得多。',
+          '别急着定义颠覆。先问用户少了这个功能会不会难受。如果答案是不会，那它大概只是发布会上的烟花。'
+        ],
+        munger:[
+          '反过来想。先别问能赚多少，先问谁会在泡沫里亏得最惨。答案是：用杠杆、追热点、还以为自己在投资的人。',
+          '{prev}说用户价值，我同意一半。另一半是：再好的产品，买贵了也是坏生意。价格才是长期回报的开关。',
+          '人类最擅长把复杂问题讲成一句口号。AI 很伟大，但伟大和每一家公司都值那个价，是两件事。'
+        ],
+        sun:[
+          'Web3 与 AI 的结合才刚刚开始。争议恰恰说明它重要。我们要做的是把门槛降下来，而不是让少数人定义未来。',
+          '{prev}提醒风险是对的，但互联网早期也被说成泡沫。关键不是热不热，是谁能把它变成普惠的基础设施。',
+          '我不承诺任何收益。我只说方向：开放、去中心化、每个人都能拥有自己的数据与身份。这比短期价格有意思。'
+        ]
+      }
+    },
+    product: {
+      title:'先做用户价值，还是先赚钱？',
+      open:'一个小团队，产品增长慢但收入不错，该先打磨体验还是加速商业化？',
+      members:['pony','jobs','yiming','confucius'],
+      lines:{
+        pony:[
+          '我会先看真实使用数据。用户是不是主动回来？有没有把朋友拉进来？收入是结果，用户价值才是因。',
+          '{prev}讲商业，我更想问：你们砍掉广告位以后，用户留存是升了还是降了？数据会告诉你们答案。',
+          '小团队别学大公司铺摊子。先一个点做透，灰度、看反馈、再放量。慢一点没关系，走错方向才贵。'
+        ],
+        jobs:[
+          '产品不应该为了赚钱而存在。你要先做出一个让用户觉得“如果没有它我会怎样”的东西，钱自然会跟上来。',
+          '{prev}说数据，我同意要看数据，但数据不能替你决定什么是伟大的产品。伟大的产品需要一点近乎偏执的坚持。',
+          '聚焦就是说不。你们团队现在最大的问题不是不够努力，是想同时取悦太多人。删掉一半功能，产品反而会清楚。'
+        ],
+        yiming:[
+          '先把问题定义清楚：增长慢，是渠道问题、留存问题，还是产品价值没有被感知？不同原因对应完全不同的动作。',
+          '{prev}强调直觉，我会补一句：直觉可以用来定方向，但要用上下文和数据校准。Context not Control。',
+          '延迟满足很重要。短期收入会掩盖产品问题，等用户流失时再补就晚了。平常心看增长曲线，别被单月数字牵着走。'
+        ],
+        confucius:[
+          '子曰：君子务本，本立而道生。产品之本，在用人者之心。若只问利，不问人，利亦不久。',
+          '{prev}说数据，善哉。然数据如镜，可照面，不可照心。用户为何而来，为何而去，还需问其声、观其行。',
+          '为政以德，譬如北辰。做产品亦然。少些机巧，多些诚意，用户自会聚来。'
+        ]
+      }
+    },
+    web3: {
+      title:'Web3 是未来还是泡沫？',
+      open:'Web3 到底解决了什么问题，还是只是一场叙事？',
+      members:['sun','buffett','munger','zhuangzi'],
+      lines:{
+        sun:[
+          'Web3 解决的是所有权问题。过去平台给你使用权，现在你可以真正拥有身份、资产和关系。这是范式转移。',
+          '{prev}怀疑它，很好。所有新事物都要经历质疑。但我们不应把质疑变成拒绝了解。',
+          '我要强调：不承诺收益，不诱导投资。我谈的是技术方向和所有权结构，不是让大家去买某个币。'
+        ],
+        buffett:[
+          '如果一个东西的价值主要来自“下一个人愿意出更高价”，那它更像收藏品，不像生意。我不会为这个故事付钱。',
+          '{prev}说所有权，我理解。但农民拥有土地，不等于每块地都值一百万。权利要有现金流支撑才有价格。',
+          '我不喜欢复杂到需要画十几张图才能解释的生意。简单，才容易判断对错。'
+        ],
+        munger:[
+          '反过来想：如果 Web3 真的成功，最大的受益者会是谁？大概率是卖铲子的人和最早懂规则的人，不一定是最激动的人。',
+          '{prev}讲的是范式，我讲的是人性。人性没变，贪婪和从众会借任何外壳重新出现。',
+          '别把技术术语当护城河。真正的护城河是低成本、网络效应和习惯。口号不构成壁垒。'
+        ],
+        zhuangzi:[
+          '昔者庄周梦为蝴蝶，栩栩然蝴蝶也。你们争其为蝶为周，我独问：梦醒之后，何者为真？',
+          '{prev}说所有权，妙矣。然天下之物，本无定主。执之愈固，失之愈速。',
+          '鲲鹏扶摇九万里，小鸟抢榆枋而止。各适其适而已。泡沫也罢，未来也罢，久看自见。'
+        ]
+      }
+    },
+    way: {
+      title:'入世做事，还是出世养心？',
+      open:'年轻人面对内卷，该拼命入世竞争，还是先照顾自己的心？',
+      members:['confucius','zhuangzi','musk','ren'],
+      lines:{
+        confucius:[
+          '子曰：知其不可而为之。世事虽难，君子仍要尽人事。修身不是逃避，是为了更好地入世。',
+          '{prev}讲内心，我敬重。但若人人只求自适，谁来完成治理、教育与责任？',
+          '君子和而不同。竞争可以有，但不必失了礼。赢要赢得正，输也要输得坦然。'
+        ],
+        zhuangzi:[
+          '庖丁解牛，依乎天理，不以目视，以神遇。内卷者用力过猛，是因为没看见骨节之间的空隙。',
+          '{prev}说责任，当然好。但责任若变成枷锁，人就成了被牵的牛。逍遥不是躺平，是不被外物牵着走。',
+          '鹪鹩巢于深林，不过一枝；偃鼠饮河，不过满腹。所求太多，心先累了。'
+        ],
+        musk:[
+          '从物理定律出发，内卷不是必然。它是资源有限、目标趋同时的结果。你要做的是换一个足够大的问题。',
+          '{prev}讲逍遥，我喜欢。但我觉得人应该主动把目标定得离谱一点，然后倒推着让它成立。',
+          '显然，痛苦是有的。但痛苦不等于无意义。把问题拆到最基本的事实，你会看到别人没看到的路。'
+        ],
+        ren:[
+          '活下去是最高纲领。年轻人先别被宏大叙事压垮，找到能养活自己的岗位，在具体工作里长本事。',
+          '{prev}说换大问题，我同意方向，但要先有粮食。没有生存基础，谈理想容易变成空话。',
+          '方向大致正确，组织充满活力。个人也一样：别追求每一步都精确，先保证自己在向前走。'
+        ]
+      }
+    }
+  };
+
+  var state = {
+    scene:'ai',
+    selected:new Set(['buffett','pony','munger','sun']),
+    category:'all',
+    running:false,
+    timer:null,
+    step:0,
+    counters:{},
+    lastSpeaker:null,
+    messages:[],
+    customId:0
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+
+  function characterById(id) {
+    for (var i = 0; i < CHARACTERS.length; i++) {
+      if (CHARACTERS[i].id === id) return CHARACTERS[i];
+    }
+    return { id:id, name:id, glyph:'?', color:'#9a6d24', title:'自定义角色', tags:[], category:'custom' };
+  }
+
+  function toast(text) {
+    var el = $('toast');
+    el.textContent = text;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 1900);
+  }
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    var miniBtns = document.querySelectorAll('[data-app-theme]');
+    for (var i = 0; i < miniBtns.length; i++) {
+      miniBtns[i].classList.toggle('active', miniBtns[i].getAttribute('data-app-theme') === theme);
+    }
+    $('navTheme').textContent = theme === 'dark' ? '切换浅色' : '切换深色';
+  }
+
+  function renderScenes() {
+    var html = '';
+    Object.keys(SCENES).forEach(function (key) {
+      var s = SCENES[key];
+      html += '<button class="scene-btn' + (key === state.scene ? ' active' : '') + '" data-scene="' + key + '">' +
+        '<strong>' + escapeHtml(s.title) + '</strong>' +
+        '<small>' + s.members.length + ' 位嘉宾 · 点击自动接龙</small></button>';
+    });
+    $('sceneList').innerHTML = html;
+  }
+
+  function renderGuests() {
+    var html = '';
+    state.selected.forEach(function (id) {
+      var c = characterById(id);
+      html += '<span class="guest"><i style="--c:' + c.color + '">' + escapeHtml(c.glyph) + '</i>' + escapeHtml(c.name) + '</span>';
+    });
+    $('guestCloud').innerHTML = html || '<span style="font-size:12px;color:var(--text-3)">尚未选择嘉宾</span>';
+  }
+
+  function renderCategories() {
+    var html = '';
+    CATEGORIES.forEach(function (c) {
+      html += '<button class="cat' + (c.id === state.category ? ' active' : '') + '" data-cat="' + c.id + '">' + c.name + '</button>';
+    });
+    $('catRow').innerHTML = html;
+  }
+
+  function renderCharacters() {
+    var q = ($('miniSearch').value || '').trim().toLowerCase();
+    var html = '';
+    CHARACTERS.forEach(function (c) {
+      if (state.category !== 'all' && c.category !== state.category) return;
+      if (q) {
+        var hay = (c.name + ' ' + c.title + ' ' + c.tags.join(' ')).toLowerCase();
+        if (hay.indexOf(q) === -1) return;
+      }
+      var selected = state.selected.has(c.id);
+      html += '<div class="char-card' + (selected ? ' selected' : '') + '" data-id="' + c.id + '" style="--c:' + c.color + '">' +
+        '<div class="avatar">' + escapeHtml(c.glyph) + '</div>' +
+        '<div class="char-name">' + escapeHtml(c.name) + '</div>' +
+        '<div class="char-title">' + escapeHtml(c.title) + '</div>' +
+        '<div class="char-tags">' + c.tags.map(function (t) { return '<span>' + escapeHtml(t) + '</span>'; }).join('') + '</div>' +
+        '<button class="add-btn">' + (selected ? '已入群' : '＋ 入群') + '</button></div>';
+    });
+    $('charGrid').innerHTML = html || '<div style="grid-column:1/-1;font-size:12px;color:var(--text-3);padding:18px 4px">没有匹配的人物，换个关键词试试。</div>';
+    renderGuests();
+  }
+
+  function setChatStatus(running, text) {
+    state.running = running;
+    $('chatStatus').classList.toggle('on', running);
+    $('appLive').classList.toggle('on', running);
+    $('chatStatusText').textContent = text || (running ? '人物正在接龙…' : '接龙已停止');
+    $('appLiveText').textContent = running ? '接龙中' : '已停止';
+  }
+
+  function renderMessages() {
+    var html = '';
+    state.messages.forEach(function (m) {
+      if (m.type === 'system') {
+        html += '<div class="msg system"><div class="m-bubble">' + escapeHtml(m.text) + '</div></div>';
+        return;
+      }
+      var c = characterById(m.speaker);
+      html += '<div class="msg' + (m.type === 'me' ? ' me' : '') + '">' +
+        '<div class="m-avatar" style="--c:' + (m.type === 'me' ? 'var(--gold)' : c.color) + '">' +
+        (m.type === 'me' ? '我' : escapeHtml(c.glyph)) + '</div>' +
+        '<div class="m-body"><div class="m-name">' + (m.type === 'me' ? '我' : escapeHtml(c.name)) + '</div>' +
+        '<div class="m-bubble">' + escapeHtml(m.text) + '</div></div></div>';
+    });
+    $('msgList').innerHTML = html;
+    $('msgList').scrollTop = $('msgList').scrollHeight;
+    $('chatCount').textContent = state.messages.filter(function (m) { return m.type !== 'system'; }).length + ' 条发言';
+  }
+
+  function addMessage(type, speaker, text) {
+    state.messages.push({ type:type, speaker:speaker, text:text });
+    renderMessages();
+  }
+
+  function pickLine(speaker) {
+    var scene = SCENES[state.scene];
+    var lines = (scene.lines && scene.lines[speaker]) || [
+      '我觉得这个话题值得继续拆开看。刚才{prev}说的角度很有启发，我补一句：关键还是要看长期效果。',
+      '我同意{prev}的一部分判断，但边界条件不同，结论也可能完全不一样。',
+      '这个问题不在我最熟悉的领域，但我愿意从一个朴素的常识出发：先搞清楚事实，再谈立场。'
+    ];
+    var idx = state.counters[speaker] || 0;
+    state.counters[speaker] = idx + 1;
+    return lines[idx % lines.length].replace(/\{prev\}/g, state.lastSpeaker || '上一位');
+  }
+
+  function stepAuto() {
+    var members = Array.from(state.selected);
+    if (!members.length) {
+      setChatStatus(false, '没有嘉宾，无法接龙');
+      return;
+    }
+    var speaker = members[state.step % members.length];
+    var text = pickLine(speaker);
+    var c = characterById(speaker);
+    state.lastSpeaker = c.name;
+    state.step++;
+    addMessage('character', speaker, text);
+    if (state.running) scheduleNext(2400 + Math.random() * 1100);
+  }
+
+  function scheduleNext(delay) {
+    clearTimeout(state.timer);
+    state.timer = setTimeout(stepAuto, delay);
+  }
+
+  function startAuto(delay) {
+    clearTimeout(state.timer);
+    setChatStatus(true, '人物正在接龙…');
+    scheduleNext(typeof delay === 'number' ? delay : 700);
+  }
+
+  function stopAuto(reason) {
+    clearTimeout(state.timer);
+    setChatStatus(false, reason || '接龙已停止');
+    addMessage('system', null, reason || '你已结束接龙，讨论告一段落。');
+  }
+
+  function applyScene(key, autoStart) {
+    clearTimeout(state.timer);
+    state.scene = key;
+    var s = SCENES[key];
+    state.selected = new Set(s.members);
+    state.step = 0;
+    state.counters = {};
+    state.lastSpeaker = null;
+    state.messages = [];
+    $('chatSceneTitle').textContent = s.title;
+    renderScenes();
+    renderCharacters();
+    addMessage('system', null, '场景：' + s.title);
+    addMessage('me', 'me', s.open);
+    setChatStatus(false, '准备开始接龙');
+    if (autoStart !== false) startAuto(900);
+  }
+
+  function sendUserMessage() {
+    var input = $('msgInput');
+    var text = (input.value || '').trim();
+    if (!text) return;
+    input.value = '';
+    if (text === '停止' || text.toLowerCase() === 'stop') {
+      if (state.running) stopAuto('你说了“停止”，人物已结束讨论。');
+      else toast('当前没有正在进行的接龙');
+      return;
+    }
+    addMessage('me', 'me', text);
+    if (state.running) {
+      toast('已插话，人物会接着回应');
+    } else {
+      startAuto(700);
+    }
+  }
+
+  function switchTab(tab) {
+    var tabs = document.querySelectorAll('.app-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].classList.toggle('active', tabs[i].getAttribute('data-tab') === tab);
+    }
+    $('viewLibrary').classList.toggle('active', tab === 'library');
+    $('viewChat').classList.toggle('active', tab === 'chat');
+    $('viewSettings').classList.toggle('active', tab === 'settings');
+  }
+
+  // events
+  $('sceneList').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-scene]');
+    if (!btn) return;
+    applyScene(btn.getAttribute('data-scene'), true);
+    switchTab('chat');
+    toast('已切换场景，开始接龙');
+  });
+
+  $('restartBtn').addEventListener('click', function () {
+    applyScene(state.scene, true);
+    switchTab('chat');
+    toast('已重新开始');
+  });
+
+  $('stopBtn').addEventListener('click', function () {
+    if (state.running) stopAuto('主持人：讨论到此结束。');
+    else toast('当前没有正在进行的接龙');
+  });
+
+  $('sendBtn').addEventListener('click', sendUserMessage);
+  $('msgInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') sendUserMessage();
+  });
+
+  document.querySelectorAll('.app-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () { switchTab(tab.getAttribute('data-tab')); });
+  });
+
+  $('heroStart').addEventListener('click', function () {
+    document.getElementById('demo').scrollIntoView({ behavior:'smooth' });
+    switchTab('chat');
+    if (!state.running) startAuto(500);
+  });
+
+  $('navTheme').addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+  });
+
+  document.querySelectorAll('[data-app-theme]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setTheme(btn.getAttribute('data-app-theme')); });
+  });
+
+  $('catRow').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-cat]');
+    if (!btn) return;
+    state.category = btn.getAttribute('data-cat');
+    renderCategories();
+    renderCharacters();
+  });
+
+  $('miniSearch').addEventListener('input', renderCharacters);
+
+  $('charGrid').addEventListener('click', function (e) {
+    var card = e.target.closest('[data-id]');
+    if (!card) return;
+    var id = card.getAttribute('data-id');
+    if (state.selected.has(id)) state.selected.delete(id);
+    else state.selected.add(id);
+    renderCharacters();
+    var c = characterById(id);
+    toast(state.selected.has(id) ? c.name + ' 已加入本群' : c.name + ' 已移出本群');
+  });
+
+  $('customForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = ($('customName').value || '').trim();
+    var title = ($('customTitle').value || '').trim() || '自定义角色';
+    var persona = ($('customPersona').value || '').trim();
+    if (!name) return;
+    state.customId++;
+    var id = 'custom_' + state.customId;
+    var colors = ['#c9974c','#4f9c8f','#8b6dd6','#c25b4a','#3f7fb5'];
+    CHARACTERS.push({
+      id:id, name:name, glyph:name.slice(0,1), title:title,
+      tags:['我的角色'], color:colors[state.customId % colors.length], category:'custom'
+    });
+    state.selected.add(id);
+    SCENES[state.scene].members.push(id);
+    state.category = 'custom';
+    renderCategories();
+    renderCharacters();
+    $('customForm').reset();
+    toast(name + ' 已创建并加入本群');
+  });
+
+  // init
+  setTheme('light');
+  renderScenes();
+  renderCategories();
+  renderCharacters();
+  applyScene('ai', false);
+  setTimeout(function () { if (!state.running) startAuto(900); }, 1200);
+})();
+</script>
+</body>
+</html>
