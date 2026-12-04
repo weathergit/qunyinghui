@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 后层气泡：右上偏移，浅金描边，暗示群里其他人 -->
+    <path
+        android:fillColor="#4A5A6B"
+        android:strokeColor="#E8C77E"
+        android:strokeWidth="2.2"
+        android:pathData="M50,30 a15,15 0 0 1 15,-15 l14,0 a15,15 0 0 1 15,15 l0,12 a15,15 0 0 1 -15,15 l-6,0 l-9,8 l0,-8 l-4,0 a15,15 0 0 1 -15,-15 z" />
+
+    <!-- 主气泡：金色实心，左下，代表"我"在群里发言 -->
+    <path
+        android:fillColor="#F0CF8A"
+        android:pathData="M28,48 a16,16 0 0 1 16,-16 l16,0 a16,16 0 0 1 16,16 l0,14 a16,16 0 0 1 -16,16 l-8,0 l-11,9 l0,-9 l-3,0 a16,16 0 0 1 -16,-16 z" />
+
+    <!-- 三个剪影：群里的"人物" -->
+    <path
+        android:fillColor="#1B2A3A"
+        android:pathData="M44,54m-4.5,0a4.5,4.5 0,1 1,9 0a4.5,4.5 0,1 1,-9 0" />
+    <path
+        android:fillColor="#1B2A3A"
+        android:pathData="M35.5,67c0,-4.7 3.8,-8 8.5,-8s8.5,3.3 8.5,8z" />
+    <path
+        android:fillColor="#C99A4E"
+        android:pathData="M56,54m-4.5,0a4.5,4.5 0,1 1,9 0a4.5,4.5 0,1 1,-9 0" />
+    <path
+        android:fillColor="#C99A4E"
+        android:pathData="M47.5,67c0,-4.7 3.8,-8 8.5,-8s8.5,3.3 8.5,8z" />
+    <path
+        android:fillColor="#1B2A3A"
+        android:pathData="M67,54m-4.5,0a4.5,4.5 0,1 1,9 0a4.5,4.5 0,1 1,-9 0" />
+    <path
+        android:fillColor="#1B2A3A"
+        android:pathData="M58.5,67c0,-4.7 3.8,-8 8.5,-8s8.5,3.3 8.5,8z" />
+</vector>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<title>群英会 · 与先贤智者同群论道</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">群</div>
+      <div class="brand-text">
+        <h1>群英会</h1>
+        <p>与先贤智者同群论道</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btn-info" aria-label="服务说明">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 人物库 -->
+    <section class="view active" id="view-library">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+        <input id="search-input" type="search" placeholder="搜索人物、领域或关键词…" autocomplete="off">
+        <button class="clear-search" id="clear-search" aria-label="清空">×</button>
+      </div>
+      <div class="chips" id="category-chips"></div>
+      <div class="section-head">
+        <span id="library-count"></span>
+        <button class="new-char-btn" id="btn-new-character">＋ 新建角色</button>
+      </div>
+      <div class="character-grid" id="character-grid"></div>
+    </section>
+
+    <!-- 我的群 -->
+    <section class="view" id="view-groups">
+      <button class="create-group" id="btn-create-group">
+        <span class="create-plus">＋</span>
+        <span><strong>新建群聊</strong><small>给群起个名字，把人物拉进来</small></span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <div class="section-head"><span>我的群聊</span><span class="hint-text" id="group-count"></span></div>
+      <div class="group-list" id="group-list"></div>
+    </section>
+
+    <!-- 设置 -->
+    <section class="view" id="view-settings">
+      <div class="card">
+        <div class="card-title">外观主题</div>
+        <div class="theme-picker">
+          <button class="theme-opt" data-theme-opt="light">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#fff,#e8e2d5)"></span>
+            <b>浅色</b><small>明亮清晰</small>
+          </button>
+          <button class="theme-opt" data-theme-opt="dark">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#2a3038,#0e1116)"></span>
+            <b>深色</b><small>夜间护眼</small>
+          </button>
+          <button class="theme-opt" data-theme-opt="system">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#fff 50%,#0e1116 50%)"></span>
+            <b>跟随系统</b><small>自动切换</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">模型服务</div>
+        <label class="field">
+          <span>服务商</span>
+          <select id="setting-provider">
+            <option value="deepseek">DeepSeek（默认）</option>
+            <option value="custom">自定义 OpenAI 兼容接口</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Base URL</span>
+          <input id="setting-baseurl" type="url" spellcheck="false" placeholder="https://api.deepseek.com">
+        </label>
+        <label class="field">
+          <span>模型</span>
+          <select id="setting-model">
+            <option value="deepseek-flash">deepseek-flash（快 · 便宜）</option>
+            <option value="deepseek-v4-pro">deepseek-v4-pro（强 · 慢）</option>
+            <option value="__custom__">自定义模型名…</option>
+          </select>
+        </label>
+        <label class="field hidden" id="custom-model-wrap">
+          <span>自定义模型名</span>
+          <input id="setting-custom-model" type="text" spellcheck="false" placeholder="模型 ID">
+        </label>
+        <label class="field">
+          <span>API Key</span>
+          <div class="key-row">
+            <input id="setting-apikey" type="password" spellcheck="false" placeholder="sk-…">
+            <button class="mini-btn" id="btn-toggle-key">显示</button>
+          </div>
+        </label>
+        <div class="toggle-row">
+          <div><strong>思考模式</strong><small>开启后答复更深，但更慢更贵</small></div>
+          <label class="switch"><input type="checkbox" id="setting-thinking"><span></span></label>
+        </div>
+        <label class="field">
+          <span>单次回复上限 <b id="max-tokens-label">800</b> tokens</span>
+          <input id="setting-maxtokens" type="range" min="300" max="3000" step="100" value="800">
+        </label>
+        <label class="field">
+          <span>自动对话间隔 <b id="interval-label">2.5 秒</b></span>
+          <input id="setting-interval" type="range" min="1000" max="8000" step="500" value="2500">
+        </label>
+        <div class="btn-row">
+          <button class="btn primary" id="btn-test">测试连接</button>
+          <button class="btn ghost" id="btn-save-settings">保存</button>
+        </div>
+        <div class="test-result" id="test-result"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">服务方案速览</div>
+        <div class="plan-mini">
+          <div><b>当前模式 · BYOK</b><p>API Key 存在本机，App 直连模型服务商。零后端成本，适合自己试用。</p></div>
+          <div><b>规模化模式 · 后端代理</b><p>用户不接触 Key，由你的服务统一调用、限流、计费、审计。需要服务器与合规设计。</p></div>
+        </div>
+        <button class="btn ghost full" id="btn-architecture">查看完整服务方案</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">数据</div>
+        <button class="btn ghost full" id="btn-export">导出全部数据</button>
+        <button class="btn danger full" id="btn-clear">清空所有群聊消息</button>
+      </div>
+
+      <div class="footnote">
+        群英会 v1.4 · 内置人物基于公开资料角色化演绎，自定义角色设定由创建者负责；均不代表本人观点。<br>
+        生成内容由 AI 产生，请勿作为投资、医疗或法律决策依据。
+      </div>
+    </section>
+
+    <!-- 群聊 -->
+    <section class="view chat-view" id="view-chat">
+      <div class="chat-header">
+        <button class="icon-btn" id="btn-chat-back" aria-label="返回">
+          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="chat-header-title">
+          <strong id="chat-title">群聊</strong>
+          <small id="chat-subtitle"></small>
+        </div>
+        <button class="icon-btn" id="btn-auto" aria-label="自主对话" title="开启自主对话">
+          <svg viewBox="0 0 24 24"><path d="M4 5h13v9H9l-5 4V5z"/><path d="M10 9h8M10 12h5"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-debate" aria-label="持续辩论" title="发起持续辩论">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 9l4 3-4 3z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-manage" aria-label="群成员" title="群成员">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.2"/><path d="M16 15c2.5 0 5 1.8 5 4.5"/></svg>
+        </button>
+      </div>
+      <div class="debate-banner hidden" id="debate-banner">
+        <div class="debate-banner-text"><span id="debate-phase"></span><b id="debate-topic"></b></div>
+        <button id="btn-stop-debate">停止</button>
+      </div>
+      <div class="messages" id="messages"></div>
+      <div class="typing hidden" id="typing">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <em id="typing-label">正在思考</em>
+      </div>
+      <div class="composer">
+        <button class="icon-btn" id="btn-mention" aria-label="@成员" title="@成员">@</button>
+        <textarea id="chat-input" rows="1" placeholder="说一句开场，人物会自动接龙… 输入「停止」结束"></textarea>
+        <button class="send-btn" id="btn-send" aria-label="发送">
+          <svg viewBox="0 0 24 24"><path d="M3 11.5L21 3l-8.5 18-2.2-7.3L3 11.5z"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-view="library">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg>
+      <span>人物</span>
+    </button>
+    <button class="tab" data-view="groups">
+      <svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4V5z"/></svg>
+      <span>我的群</span>
+    </button>
+    <button class="tab" data-view="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+      <span>设置</span>
+    </button>
+  </nav>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script src="characters.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
